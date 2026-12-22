@@ -808,6 +808,42 @@ const EVENTS = {
     ]
   },
 
+  /* December 2026 specials — replace the regular dates (see eventsForMonth) */
+  xmas: {
+    label: "🎄 Blends (ĐN)",
+    title: "🎄 Tiệc Giáng Sinh tại Blends",
+    gcalTitle: "Swing Cool Kidz: Tiệc Giáng Sinh tại Blends",
+    start: [19, 0],
+    end:   [21, 0],
+    time: "19:00–21:00",
+    location: "Blends Social Bar, Đà Nẵng",
+    details: "Tiệc Giáng Sinh tại Blends, 19:00–21:00, có tiết mục biểu diễn đặc biệt của Cool Kidz. Vé 70k kèm 1 đồ uống (Huda hoặc Nước).",
+    facts: [
+      "🎄 Tiệc Giáng Sinh — có tiết mục biểu diễn đặc biệt của Cool Kidz",
+      "🎶 Nhảy social 19:00–21:00",
+      "💛 Vé 70k — kèm 1 đồ uống (Huda hoặc Nước)",
+      "📍 Blends Social Bar, Đà Nẵng",
+      "🙌 Không cần bạn nhảy hay kinh nghiệm"
+    ]
+  },
+  eoy: {
+    label: "🎆 Hyatt (ĐN)",
+    title: "🎆 Tiệc Cuối Năm tại Hyatt Terrasse",
+    gcalTitle: "Swing Cool Kidz: Tiệc Cuối Năm tại Hyatt Terrasse",
+    start: [20, 0],
+    end:   [22, 0],
+    time: "20:00–22:00",
+    location: "Terrasse Bar, Hyatt Regency Đà Nẵng",
+    details: "Tiệc Cuối Năm với nhạc jazz sống của HAT Jazz Band trên sàn gỗ. Miễn phí vào cửa — chỉ cần gọi đồ uống hoặc đồ ăn.",
+    facts: [
+      "🎆 Tiệc Cuối Năm",
+      "🎷 Nhạc sống cùng HAT Jazz Band",
+      "🕗 20:00–22:00",
+      "🍹 Miễn phí vào cửa — chỉ cần gọi đồ uống hoặc đồ ăn",
+      "📍 Hyatt Regency Đà Nẵng — Terrasse Bar"
+    ]
+  },
+
   /* Neighbour cities — weekly Wednesday socials (shown as tabs on the calendar) */
   saigon: {
     label: "Sài Gòn",
@@ -879,6 +915,13 @@ function eventsForMonth(year, month){
   for (let ha = new Date(2026,10,17); ha <= SCHEDULE_UNTIL; ha.setDate(ha.getDate() + 14)){
     if (ha.getFullYear() === year && ha.getMonth() === month)
       out.push({ date: new Date(ha), key: "hoian", def: EVENTS.hoian });
+  }
+  // Tháng 12/2026: 23/12 Hyatt → 24/12 tiệc Giáng Sinh tại Blends; 31/12 Blends → 30/12 tiệc Cuối Năm tại Hyatt
+  if (year === 2026 && month === 11){
+    const drop = ["2026-12-23", "2026-12-31"];
+    for (let i = out.length - 1; i >= 0; i--) if (drop.includes(ymd(out[i].date))) out.splice(i, 1);
+    out.push({ date: new Date(2026,11,24), key: "blends", def: EVENTS.xmas });
+    out.push({ date: new Date(2026,11,30), key: "hyatt", def: EVENTS.eoy });
   }
   return out.sort((a,b)=>a.date-b.date);
 }
